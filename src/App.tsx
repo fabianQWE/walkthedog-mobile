@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react';
 import {
   IonApp,
   IonBadge,
-  IonFooter,
   IonIcon,
   IonLabel,
   IonTabBar,
@@ -147,97 +146,126 @@ export const App: React.FC = () => {
             onShowToast={setToastMsg}
           />
         ) : (
-          <>
-            {activeTab === 'home' && (
-              <HomeView
-                walkers={INITIAL_WALKERS}
-                petName={pets[0]?.name || 'tu mascota'}
-                onSelectWalker={handleSelectWalker}
-                onShowToast={setToastMsg}
-              />
-            )}
+          <div className="wtd-app-layout">
+            <div className="wtd-page-stage">
+              {activeTab === 'home' && (
+                <HomeView
+                  walkers={INITIAL_WALKERS}
+                  petName={pets[0]?.name || 'tu mascota'}
+                  onSelectWalker={handleSelectWalker}
+                  onShowToast={setToastMsg}
+                />
+              )}
 
-            {activeTab === 'walk' && (
-              <ActiveWalkView
-                selectedWalker={selectedWalker}
-                activeSession={activeSession}
-                onStartWalk={setActiveSession}
-                onAddReport={handleAddReport}
-                onFinishWalk={handleFinishWalk}
-                onBackToHome={() => setActiveTab('home')}
-                onShowToast={setToastMsg}
-              />
-            )}
+              {activeTab === 'walk' && (
+                <ActiveWalkView
+                  selectedWalker={selectedWalker}
+                  activeSession={activeSession}
+                  onStartWalk={setActiveSession}
+                  onAddReport={handleAddReport}
+                  onFinishWalk={handleFinishWalk}
+                  onBackToHome={() => setActiveTab('home')}
+                  onShowToast={setToastMsg}
+                />
+              )}
 
-            {activeTab === 'community' && (
-              <CommunityView
-                posts={lostPets}
-                reviews={reviews}
-                userName={user.name}
-                onAddPost={(p) => setLostPets((prev) => [p, ...prev])}
-                onToggleLike={(id) =>
-                  setLostPets((prev) =>
-                    prev.map((item) => (item.id === id ? { ...item, liked: !item.liked } : item))
-                  )
-                }
-                onAddReview={(rev) => setReviews((prev) => [rev, ...prev])}
-                onShowToast={setToastMsg}
-              />
-            )}
+              {activeTab === 'community' && (
+                <CommunityView
+                  posts={lostPets}
+                  reviews={reviews}
+                  userName={user.name}
+                  onAddPost={(p) => setLostPets((prev) => [p, ...prev])}
+                  onToggleLike={(id) =>
+                    setLostPets((prev) =>
+                      prev.map((item) =>
+                        item.id === id
+                          ? { ...item, liked: !item.liked }
+                          : item
+                      )
+                    )
+                  }
+                  onAddReview={(rev) =>
+                    setReviews((prev) => [rev, ...prev])
+                  }
+                  onShowToast={setToastMsg}
+                />
+              )}
 
-            {activeTab === 'profile' && (
-              <ProfileView
-                user={user}
-                pets={pets}
-                history={history}
-                onAddPet={(pet) => setPets((prev) => [...prev, pet])}
-                onLogout={handleLogout}
-                onShowToast={setToastMsg}
-              />
-            )}
+              {activeTab === 'profile' && (
+                <ProfileView
+                  user={user}
+                  pets={pets}
+                  history={history}
+                  onAddPet={(pet) => setPets((prev) => [...prev, pet])}
+                  onLogout={handleLogout}
+                  onShowToast={setToastMsg}
+                />
+              )}
+            </div>
 
-            <IonFooter className="ion-no-border">
-              <IonTabBar className="wtd-bottom-tabs">
-                <IonTabButton
-                  tab="home"
-                  selected={activeTab === 'home'}
-                  onClick={() => setActiveTab('home')}
-                >
-                  <IonIcon icon={activeTab === 'home' ? home : homeOutline} />
-                  <IonLabel>Inicio</IonLabel>
-                </IonTabButton>
+            <IonTabBar className="wtd-bottom-tabs">
+              <IonTabButton
+                tab="home"
+                selected={activeTab === 'home'}
+                onClick={() => setActiveTab('home')}
+              >
+                <IonIcon
+                  icon={activeTab === 'home' ? home : homeOutline}
+                />
+                <IonLabel>Inicio</IonLabel>
+              </IonTabButton>
 
-                <IonTabButton
-                  tab="walk"
-                  selected={activeTab === 'walk'}
-                  onClick={() => setActiveTab('walk')}
-                >
-                  <IonIcon icon={activeTab === 'walk' ? map : mapOutline} />
-                  <IonLabel>Paseo activo</IonLabel>
-                  {activeSession && <IonBadge color="primary">ON</IonBadge>}
-                </IonTabButton>
+              <IonTabButton
+                tab="walk"
+                selected={activeTab === 'walk'}
+                onClick={() => setActiveTab('walk')}
+              >
+                <IonIcon
+                  icon={activeTab === 'walk' ? map : mapOutline}
+                />
+                <IonLabel>Paseo activo</IonLabel>
+                {activeSession && <IonBadge color="primary">ON</IonBadge>}
+              </IonTabButton>
 
-                <IonTabButton
-                  tab="community"
-                  selected={activeTab === 'community'}
-                  onClick={() => setActiveTab('community')}
-                >
-                  <IonIcon icon={activeTab === 'community' ? people : peopleOutline} />
-                  <IonLabel>Comunidad</IonLabel>
-                </IonTabButton>
+              <IonTabButton
+                tab="community"
+                selected={activeTab === 'community'}
+                onClick={() => setActiveTab('community')}
+              >
+                <IonIcon
+                  icon={
+                    activeTab === 'community' ? people : peopleOutline
+                  }
+                />
+                <IonLabel>Comunidad</IonLabel>
+              </IonTabButton>
 
-                <IonTabButton
-                  tab="profile"
-                  selected={activeTab === 'profile'}
-                  onClick={() => setActiveTab('profile')}
-                >
-                  <IonIcon icon={activeTab === 'profile' ? person : personOutline} />
-                  <IonLabel>Perfil</IonLabel>
-                </IonTabButton>
-              </IonTabBar>
-            </IonFooter>
-          </>
+              <IonTabButton
+                tab="profile"
+                selected={activeTab === 'profile'}
+                onClick={() => setActiveTab('profile')}
+              >
+                <IonIcon
+                  icon={activeTab === 'profile' ? person : personOutline}
+                />
+                <IonLabel>Perfil</IonLabel>
+              </IonTabButton>
+            </IonTabBar>
+          </div>
         )}
+
+        <IonToast
+          isOpen={!!toastMsg}
+          message={toastMsg}
+          duration={2600}
+          position="top"
+          color="dark"
+          onDidDismiss={() => setToastMsg('')}
+        />
+      </IonApp>
+    </div>
+  );
+        
 
         <IonToast
           isOpen={!!toastMsg}
