@@ -265,19 +265,7 @@ export const App: React.FC = () => {
       </IonApp>
     </div>
   );
-        
-
-        <IonToast
-          isOpen={!!toastMsg}
-          message={toastMsg}
-          duration={2600}
-          position="top"
-          color="dark"
-          onDidDismiss={() => setToastMsg('')}
-        />
-      </IonApp>
-    </div>
-  );
+  
 };
 
 export default App;
