@@ -1,0 +1,281 @@
+/* Identidad Visual WalkTheDog Chile + Correccion Safe Area (iOS/Android) */
+:root {
+  --ion-color-primary: #00796b;
+  --ion-color-primary-rgb: 0, 121, 107;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #006a5e;
+  --ion-color-primary-tint: #1a867a;
+
+  --ion-color-secondary: #004d40;
+  --ion-color-secondary-rgb: 0, 77, 64;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #004438;
+  --ion-color-secondary-tint: #1a5f53;
+
+  --ion-color-success: #2e7d32;
+  --ion-color-warning: #f59e0b;
+  --ion-color-danger: #c62828;
+
+  --ion-background-color: #f4f9f8;
+  --ion-text-color: #102a27;
+  --ion-card-background: #ffffff;
+  --ion-font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+  background-color: #e6efed;
+  margin: 0;
+}
+
+/* Marco responsivo: ocupa 100% en movil real y simula viewport movil centrado en escritorio */
+.wtd-shell {
+  max-width: 460px;
+  margin: 0 auto;
+  min-height: 100vh;
+  background: var(--ion-background-color);
+  box-shadow: 0 12px 40px rgba(0, 55, 48, 0.14);
+  position: relative;
+}
+
+@media (max-width: 480px) {
+  .wtd-shell {
+    max-width: 100%;
+    box-shadow: none;
+  }
+}
+
+/* Correccion de Safe Area (resuelve solapamiento notch/Dynamic Island detectado en Semana 9) */
+.wtd-safe-header ion-toolbar {
+  --background: #ffffff;
+  --border-color: #e2eeec;
+  padding-top: max(env(safe-area-inset-top), 6px);
+}
+
+.wtd-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: 8px;
+}
+
+.wtd-logo-box {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #00796b;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.wtd-brand-title {
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: #102a27;
+  letter-spacing: -0.02em;
+}
+
+.wtd-brand-title span {
+  color: #00796b;
+}
+
+.wtd-pill-cl {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #006a5e;
+  background: #e0f2f1;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-right: 12px;
+}
+
+.wtd-section-kicker {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #00796b;
+  margin: 0 0 4px 0;
+}
+
+.wtd-hero-title {
+  font-size: 1.45rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #102a27;
+  margin: 0 0 12px 0;
+}
+
+.wtd-hero-title span {
+  color: #00796b;
+}
+
+.wtd-card {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 16px;
+  box-shadow: 0 4px 16px rgba(16, 42, 39, 0.06);
+  border: 1px solid #e6f0ee;
+  margin-bottom: 14px;
+}
+
+.wtd-verified-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #e0f2f1;
+  color: #00695c;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.wtd-chip-row {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px 0 10px 0;
+  scrollbar-width: none;
+}
+.wtd-chip-row::-webkit-scrollbar {
+  display: none;
+}
+
+.wtd-filter-chip {
+  border: 1px solid #cfe3e0;
+  background: #ffffff;
+  color: #284b47;
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.15s ease;
+}
+
+.wtd-filter-chip.active {
+  background: #00796b;
+  border-color: #00796b;
+  color: #ffffff;
+}
+
+.wtd-walker-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+.wtd-walker-card:active {
+  transform: scale(0.99);
+}
+
+.wtd-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.wtd-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  text-align: center;
+  padding: 12px 0;
+  border-top: 1px solid #edf4f3;
+  border-bottom: 1px solid #edf4f3;
+  margin: 12px 0;
+}
+
+.wtd-stat-value {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #102a27;
+}
+
+.wtd-stat-label {
+  font-size: 0.74rem;
+  color: #5b7571;
+}
+
+.wtd-status-pill {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+}
+
+.wtd-status-pill.lost {
+  background: #c62828;
+}
+
+.wtd-status-pill.found {
+  background: #00796b;
+}
+
+.wtd-doc-card {
+  background: linear-gradient(135deg, #00796b 0%, #005b4f 100%);
+  color: #ffffff;
+  border-radius: 18px;
+  padding: 18px;
+  margin-bottom: 14px;
+  box-shadow: 0 8px 20px rgba(0, 121, 107, 0.22);
+}
+
+.wtd-bottom-tabs {
+  --background: #ffffff;
+  border-top: 1px solid #e2eeec;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.wtd-bottom-tabs ion-tab-button {
+  --color: #607d79;
+  --color-selected: #00796b;
+  font-weight: 600;
+}
+
+.wtd-live-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #2e7d32;
+  display: inline-block;
+  margin-right: 6px;
+  box-shadow: 0 0 0 4px rgba(46, 125, 50, 0.2);
+}
+
+.wtd-input-box {
+  border: 1.5px solid #d4e4e2;
+  border-radius: 12px;
+  background: #ffffff;
+  padding: 2px 12px;
+  margin-bottom: 12px;
+}
+
+.wtd-field-label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #1f3c38;
+  margin-bottom: 6px;
+}

@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Capacitor native builds (generados localmente)
+android/
+ios/
+
+# Editor / OS
+.vscode/
+.DS_Store
+Thumbs.db
+*.log

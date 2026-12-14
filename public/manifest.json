@@ -1,0 +1,17 @@
+{
+  "name": "WalkTheDog Chile",
+  "short_name": "WalkTheDog",
+  "description": "Comunidad de paseo canino con paseadores verificados, seguimiento GPS y muro de mascotas perdidas.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F5FAF9",
+  "theme_color": "#00796B",
+  "icons": [
+    {
+      "src": "/paw-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
